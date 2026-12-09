@@ -297,5 +297,85 @@
     });
   });
 </script>
+<!-- Faryal Portfolio Chatbot - added 2026-12-09 -->
+<style>
+  #faryal-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9999;background:#fff;color:#000;border:none;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:inherit}
+  #faryal-chat-btn:hover{background:#e5e5e5}
+  #faryal-chat-panel{position:fixed;right:18px;bottom:76px;z-index:9999;width:360px;max-width:calc(100vw - 36px);background:#111;border:1px solid #262626;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;font-family:inherit;color:#fafafa}
+  #faryal-chat-panel.open{display:flex}
+  #faryal-chat-head{background:#fff;color:#000;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  #faryal-chat-head small{display:block;font-weight:600;font-size:12px;color:#525252}
+  #faryal-chat-close{background:none;border:none;font-size:18px;cursor:pointer;font-weight:800}
+  #faryal-chat-msgs{padding:14px;height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+  .f-msg{max-width:88%;padding:10px 12px;border-radius:12px;white-space:pre-line}
+  .f-bot{background:#1c1c1c;border:1px solid #262626;align-self:flex-start}
+  .f-user{background:#fff;color:#000;align-self:flex-end}
+  #faryal-chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+  #faryal-chat-chips button{background:#000;color:#fafafa;border:1px solid #525252;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:inherit}
+  #faryal-chat-chips button:hover{background:#262626}
+  #faryal-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #262626}
+  #faryal-chat-input{flex:1;background:#000;color:#fafafa;border:1px solid #525252;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none}
+  #faryal-chat-form button{background:#fff;color:#000;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+  #faryal-chat-panel a{color:#fff;font-weight:700}
+</style>
+<button id="faryal-chat-btn" type="button" aria-label="Chat with Faryal">Chat with me</button>
+<div id="faryal-chat-panel" role="dialog" aria-label="Faryal portfolio chatbot">
+  <div id="faryal-chat-head"><div>Faryal Syeda<small>Agentic AI Developer - replies instantly</small></div><button id="faryal-chat-close" type="button" aria-label="Close chat">x</button></div>
+  <div id="faryal-chat-msgs"></div>
+  <div id="faryal-chat-chips">
+    <button type="button" data-q="services">Services</button>
+    <button type="button" data-q="projects">Projects</button>
+    <button type="button" data-q="process">Process</button>
+    <button type="button" data-q="price">Price</button>
+    <button type="button" data-q="contact">Contact</button>
+    <button type="button" data-q="start a project">Start a project</button>
+  </div>
+  <form id="faryal-chat-form"><input id="faryal-chat-input" type="text" placeholder="Type your question..." autocomplete="off"><button type="submit">Send</button></form>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('faryal-chat-panel');
+  var btn=document.getElementById('faryal-chat-btn');
+  var closeBtn=document.getElementById('faryal-chat-close');
+  var msgs=document.getElementById('faryal-chat-msgs');
+  var form=document.getElementById('faryal-chat-form');
+  var input=document.getElementById('faryal-chat-input');
+  var step=null; var enquiry={};
+  function add(text, who){
+    var d=document.createElement('div');
+    d.className='f-msg '+(who==='user'?'f-user':'f-bot');
+    d.textContent=text;
+    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  }
+  function greet(){
+    if(msgs.children.length) return;
+    add("Hi! Main Faryal Syeda hun, Agentic AI Developer. Main AI agents banati hun jo leads qualify karte hain, sawalon ke jawab dete hain aur follow-up automate karte hain.\nAap ko kis kaam ke liye agent chahiye? Services, Projects, Process, Price ya Start a project likhain.", 'bot');
+  }
+  function answer(q){
+    var s=q.toLowerCase();
+    if(step==='name'){ enquiry.name=q; step='business'; add("Thanks "+q+"! Aap ka business kya hai?", 'bot'); return; }
+    if(step==='business'){ enquiry.business=q; step='problem'; add("Aap ko kis problem ke liye agent chahiye? Jaise leads qualify karna, FAQ jawab dena, ya document se jawab nikalna.", 'bot'); return; }
+    if(step==='problem'){ enquiry.problem=q; step='contact'; add("Aap ka contact kya hai? LinkedIn ya email bata dein.", 'bot'); return; }
+    if(step==='contact'){
+      enquiry.contact=q; step=null;
+      var summary="Enquiry tayyar hai:\nName: "+enquiry.name+"\nBusiness: "+enquiry.business+"\nProblem: "+enquiry.problem+"\nContact: "+enquiry.contact+"\n\nMain aap ko sample data pe chhota demo dikhaungi, phir paid pilot ki baat karenge. Aap ye copy kar ke mujhe LinkedIn pe bhej dein: linkedin.com/in/faryal-syeda-8aba1624a";
+      add(summary, 'bot'); return;
+    }
+    if(s.indexOf('start')>-1 || s.indexOf('project')>-1 && s.indexOf('projects')===-1){ step='name'; add("Great! Pehle aap ka naam kya hai?", 'bot'); return; }
+    if(s.indexOf('service')>-1){ add("Meri services:\n- Lead Qualification Agent\n- Website FAQ Agent\n- Document RAG Agent\n- Appointment Booking Agent\n- Multi-Agent Workflow\n- Business Automation", 'bot'); return; }
+    if(s.indexOf('project')>-1){ add("Mere 9 projects hain, jaise:\n1. Lead Qualification Agent\n2. Clinic AI Receptionist\n3. Document RAG Agent\n4. Website FAQ Agent\n5. Multi-Agent Workflow\nPortfolio pe neeche poori list hai.", 'bot'); return; }
+    if(s.indexOf('process')>-1 || s.indexOf('kaam kaise')>-1 || s.indexOf('how')>-1){ add("Mera process: Discovery - Small working version on sample data - Paid pilot - Full project. Bina demo ke koi bara waada nahi.", 'bot'); return; }
+    if(s.indexOf('price')>-1 || s.indexOf('cost')>-1 || s.indexOf('kitni')>-1 || s.indexOf('charges')>-1){ add("Price project pe depend karta hai. Pehle aap apna problem bata dein, main sample data pe chhota demo dikha dungi, phir pilot ki price batati hun.", 'bot'); return; }
+    if(s.indexOf('contact')>-1 || s.indexOf('linkedin')>-1 || s.indexOf('github')>-1 || s.indexOf('hire')>-1){ add("Aap mujhe yahan contact kar sakte hain:\nLinkedIn: linkedin.com/in/faryal-syeda-8aba1624a\nGitHub: github.com/faryalsyeda\nX: x.com/SyrdaF\nPortfolio: faryal-syeda-portfolio.vercel.app", 'bot'); return; }
+    if(s.indexOf('hello')>-1 || s.indexOf('hi')>-1 || s.indexOf('salam')>-1 || s.indexOf('hey')>-1){ add("Hello! Aap ko kis kaam ke liye agent chahiye? Services, Projects, Process, Price ya Start a project likhain.", 'bot'); return; }
+    add("Main samajh gayi. Aap Services, Projects, Process, Price ya Contact ke baare me pooch sakte hain, ya 'Start a project' likhain.", 'bot');
+  }
+  btn.addEventListener('click', function(){ panel.classList.toggle('open'); greet(); if(panel.classList.contains('open')) input.focus(); });
+  closeBtn.addEventListener('click', function(){ panel.classList.remove('open'); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); var v=input.value.trim(); if(!v) return; add(v,'user'); input.value=''; setTimeout(function(){ answer(v); }, 250); });
+  document.querySelectorAll('#faryal-chat-chips button').forEach(function(b){ b.addEventListener('click', function(){ var q=b.getAttribute('data-q'); add(b.textContent,'user'); setTimeout(function(){ answer(q); }, 250); }); });
+})();
+</script>
+
 </body>
 </html>
