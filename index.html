@@ -246,6 +246,19 @@
       </div>
       <a class="code-link" href="https://github.com/faryalsyeda/ai-sdr-outreach-agent">AI SDR Outreach Agent on GitHub -&gt;</a> <a class="demo-btn" href="https://muse.ai/s/ai-sdr-outreach-agent-demo-xbn6pxesjxcxuwxp/2pJy43PcUKEIycXy5H9anifpUpdPtVu1ZbPTd330eCE" target="_blank" rel="noopener">Try it live -&gt;</a>
     </div>
+    <div class="project">
+      <h3>10. Website Chatbot Agent <span class="status">Live on this website</span></h3>
+      <p><strong>Problem:</strong> Website visitors ask the same questions again and again, and leave without contacting the business because no one answers them in time.</p>
+
+      <button class="see-more" type="button" aria-expanded="false">See more</button>
+      <div class="project-details" hidden>
+      <p><strong>Solution:</strong> A chatbot on the website that answers services, projects, process, price and contact questions instantly, and takes the visitor through a short Start a project flow that collects name, business, problem and contact into one enquiry summary.</p>
+            <p><strong>Result:</strong> This exact chatbot is live on this portfolio. Tap Chat with me at the bottom right and try it yourself.</p>
+            <p class="tech"><strong>Tech:</strong> JavaScript, HTML, CSS</p>
+            <p>Honest limit: this chatbot answers from fixed business info and rules, not from a paid LLM API. It collects enquiries for a human to follow up.</p>
+      </div>
+      <a class="demo-btn" href="#" onclick="document.getElementById('faryal-chat-btn').click();return false;">Try it live -&gt;</a>
+    </div>
   </section>
 
   <section>
@@ -263,6 +276,7 @@
       <span class="tag">Multi-Agent Business Assistant</span>
       <span class="tag">AI Receptionist Agent</span>
       <span class="tag">AI SDR Outreach Agent</span>
+      <span class="tag">Website Chatbot Agent</span>
       <span class="tag">Prompt Engineering</span>
       <span class="tag">Context Engineering</span>
       <span class="tag">Docker - Dockerfile in each project</span>
@@ -363,7 +377,7 @@
     }
     if(s.indexOf('start')>-1 || s.indexOf('project')>-1 && s.indexOf('projects')===-1){ step='name'; add("Great! First, what is your name?", 'bot'); return; }
     if(s.indexOf('service')>-1){ add("My services:\n- Lead Qualification Agent\n- Website FAQ Agent\n- Document RAG Agent\n- Appointment Booking Agent\n- Multi-Agent Workflow\n- Business Automation", 'bot'); return; }
-    if(s.indexOf('project')>-1){ add("I have 9 projects, for example:\n1. Lead Qualification Agent\n2. Clinic AI Receptionist\n3. Document RAG Agent\n4. Website FAQ Agent\n5. Multi-Agent Workflow\nThe full list is below on this portfolio.", 'bot'); return; }
+    if(s.indexOf('project')>-1){ add("I have 10 projects, for example:\n1. Lead Qualification Agent\n2. Clinic AI Receptionist\n3. Document RAG Agent\n4. Website FAQ Agent\n5. Multi-Agent Workflow\nThe full list is below on this portfolio.", 'bot'); return; }
     if(s.indexOf('process')>-1 || s.indexOf('kaam kaise')>-1 || s.indexOf('how')>-1){ add("My process: Discovery - Small working version on sample data - Paid pilot - Full project. No big promises before a working demo.", 'bot'); return; }
     if(s.indexOf('price')>-1 || s.indexOf('cost')>-1 || s.indexOf('kitni')>-1 || s.indexOf('charges')>-1){ add("Price depends on the project. First tell me your problem, I will show a small working version on sample data, then I will share the pilot price.", 'bot'); return; }
     if(s.indexOf('contact')>-1 || s.indexOf('linkedin')>-1 || s.indexOf('github')>-1 || s.indexOf('hire')>-1){ add("You can contact me here:\nLinkedIn: linkedin.com/in/faryal-syeda-8aba1624a\nGitHub: github.com/faryalsyeda\nX: x.com/SyrdaF\nPortfolio: faryal-syeda-portfolio.vercel.app", 'bot'); return; }
